@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FunHub — Mini Games</title>
+  <style>
+    :root{--bg:#0f1724;--card:#071129;--accent:#06b6d4;--glass:rgba(255,255,255,0.04);--muted:#9aa6b2}
+    *{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0}
+    body{background:linear-gradient(180deg,#07162a 0%, #0b1f34 100%);color:#e6f0f2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+    .wrap{width:100%;max-width:1100px}
+    header{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;box-shadow:0 6px 20px rgba(2,6,23,.6)}
+    h1{font-size:22px}
+    p.lead{color:var(--muted);margin-top:6px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,.6);min-height:220px;display:flex;flex-direction:column}
+    .card h2{font-size:18px;margin-bottom:8px}
+    .card .desc{color:var(--muted);flex:0}
+    .card .playbox{flex:1;margin-top:12px;display:flex;align-items:center;justify-content:center}
+    button.btn{background:var(--accent);border:0;padding:10px 14px;border-radius:10px;color:#012;cursor:pointer;font-weight:700}
+    footer{margin-top:16px;color:var(--muted);font-size:13px;text-align:center}
+    /* game styles */
+    .whack{display:flex;flex-direction:column;gap:8px;align-items:center}
+    .whack .target{width:80px;height:80px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;color:#012}
+    .grid-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:6px}
+    .card-tile{background:var(--glass);min-height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+    .rps{display:flex;gap:10px}
+    .rps button{padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.06);background:transparent;color:inherit}
+    .score{margin-top:8px;color:var(--muted);font-size:14px}
+    .small{font-size:13px;color:var(--muted)}
+    @media (max-width:420px){.grid-cards{grid-template-columns:repeat(2,1fr)} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">FH</div>
+      <div>
+        <h1>FunHub — Play mini-games</h1>
+        <p class="lead">Quick, playful games you can play in the browser. No sign-up — jump in!</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Whack-a-Button -->
+      <section class="card">
+        <h2>Whack-the-Button</h2>
+        <p class="desc">Click the moving button as many times as you can in 15 seconds.</p>
+        <div class="playbox">
+          <div class="whack">
+            <div id="whackPlay" style="width:220px;height:120px;position:relative;background:var(--glass);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden">
+              <!-- target will be inserted here -->
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+              <button id="whackStart" class="btn">Start 15s</button>
+              <div id="whackScore" class="small">Score: 0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Memory Match -->
+      <section class="card">
+        <h2>Memory Match (4x4)</h2>
+        <p class="desc">Flip tiles and find pairs. Try fewer moves!</p>
+        <div class="playbox" style="flex-direction:column;align-items:stretch">
+          <div id="memGrid" class="grid-cards" style="width:100%"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+            <button id="memReset" class="btn">New Game</button>
+            <div class="small">Moves: <span id="memMoves">0</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rock Paper Scissors -->
+      <section class="card">
+        <h2>Rock Paper Scissors</h2>
+        <p class="desc">Play best-of-5 against a friendly bot.</p>
+        <div class="playbox" style="flex-direction:column">
+          <div class="rps">
+            <button data-move="rock">🪨 Rock</button>
+            <button data-move="paper">📄 Paper</button>
+            <button data-move="scissors">✂️ Scissors</button>
+          </div>
+          <div class="score small">You: <span id="youScore">0</span> — Bot: <span id="botScore">0</span></div>
+          <div id="rpsResult" class="small" style="margin-top:8px"></div>
+          <div style="margin-top:8px"><button id="rpsReset" class="btn">Reset</button></div>
+        </div>
+      </section>
+
+      <!-- Extras / Help -->
+      <section class="card">
+        <h2>Quick Tips</h2>
+        <p class="desc">Have fun! Try to beat your high score. Open this page on mobile for touch play.</p>
+        <div class="playbox" style="flex-direction:column;align-items:flex-start">
+          <p class="small">Download the HTML to host anywhere — GitHub Pages, Netlify, or your own server.</p>
+          <p class="small">Want more games? Tell me and I'll add them: Snake, Tetris, Pong, or a leaderboard.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <footer>Made with playfulness ✨ — FunHub</footer>
+  </div>
+
+  <script>
+    // Whack-a-Button
+    (function(){
+      let score=0,timer=null,timeLeft=15,active=false;
+      const area=document.getElementById('whackPlay');
+      const scoreEl=document.getElementById('whackScore');
+      const btnStart=document.getElementById('whackStart');
+
+      function spawn(){
+        area.innerHTML='';
+        const b=document.createElement('div');
+        b.className='target';
+        b.textContent='Click';
+        b.style.position='absolute';
+        const maxW=area.clientWidth-80, maxH=area.clientHeight-80;
+        const x=Math.random()*maxW, y=Math.random()*maxH;
+        b.style.left=(x|0)+'px'; b.style.top=(y|0)+'px';
+        area.appendChild(b);
+        b.addEventListener('click',()=>{ if(!active) return; score++; scoreEl.textContent='Score: '+score; spawn(); });
+      }
+      btnStart.addEventListener('click',()=>{
+        score=0; timeLeft=15; active=true; scoreEl.textContent='Score: 0'; btnStart.disabled=true; spawn();
+        timer=setInterval(()=>{ timeLeft--; btnStart.textContent='Time: '+timeLeft+'s'; if(timeLeft<=0){ clearInterval(timer); active=false; btnStart.disabled=false; btnStart.textContent='Start 15s'; area.innerHTML='<div style="color:var(--muted)">Time up! Score: '+score+'</div>'; } },1000);
+      });
+    })();
+
+    // Memory Match
+    (function(){
+      const grid=document.getElementById('memGrid'), reset=document.getElementById('memReset'), movesEl=document.getElementById('memMoves');
+      const icons=[ '🍎','🍌','🍇','🍓','🍒','🍍','🥝','🍉' ];
+      let deck=[],first=null,second=null,locked=false,moves=0,matched=0;
+      function shuffle(a){return a.sort(()=>Math.random()-0.5)}
+      function build(){ deck=shuffle(icons.concat(icons)).map((v,i)=>({id:i,face:v,flipped:false,done:false})); grid.innerHTML=''; deck.forEach(d=>{ const el=document.createElement('div'); el.className='card-tile'; el.dataset.id=d.id; el.textContent=''; el.addEventListener('click',()=>flip(d,el)); grid.appendChild(el); }); moves=0; matched=0; movesEl.textContent=moves; }
+      function flip(d,el){ if(locked||d.done||d.flipped) return; d.flipped=true; el.textContent=d.face; if(!first){ first={d,el}; } else if(!second){ second={d,el}; locked=true; moves++; movesEl.textContent=moves; if(first.d.face===second.d.face){ first.d.done=second.d.done=true; matched+=2; setTimeout(()=>{ first.el.style.opacity=0.6; second.el.style.opacity=0.6; resetTurn(); if(matched===deck.length) setTimeout(()=>alert('You won in '+moves+' moves!'),200); },400); } else { setTimeout(()=>{ first.d.flipped=false; second.d.flipped=false; first.el.textContent=''; second.el.textContent=''; resetTurn(); },600); } }
+      function resetTurn(){ first=second=null; locked=false; }
+      reset.addEventListener('click',build);
+      build();
+    })();
+
+    // Rock Paper Scissors
+    (function(){
+      const buttons=document.querySelectorAll('[data-move]');
+      const you=document.getElementById('youScore'), bot=document.getElementById('botScore'), res=document.getElementById('rpsResult'), reset=document.getElementById('rpsReset');
+      let youS=0,botS=0;
+      function pick(){return ['rock','paper','scissors'][Math.floor(Math.random()*3)];}
+      function outcome(a,b){ if(a===b) return 'tie'; if((a==='rock'&&b==='scissors')||(a==='paper'&&b==='rock')||(a==='scissors'&&b==='paper')) return 'win'; return 'lose'; }
+      buttons.forEach(btn=>btn.addEventListener('click',()=>{ if(youS+botS>=5) return; const my=btn.dataset.move; const c=pick(); const o=outcome(my,c); if(o==='win'){ youS++; res.textContent=`You chose ${my}, bot chose ${c}. You win this round!`; } else if(o==='lose'){ botS++; res.textContent=`You chose ${my}, bot chose ${c}. Bot wins.`; } else res.textContent=`You both chose ${my}. It's a tie.`; you.textContent=youS; bot.textContent=botS; if(youS+botS>=5){ res.textContent += ' — Final: You '+youS+' : '+botS+' Bot'; } }));
+      reset.addEventListener('click',()=>{ youS=0;botS=0;you.textContent='0';bot.textContent='0';res.textContent=''; });
+    })();
+  </script>
+</body>
+</html>
